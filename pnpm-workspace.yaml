@@ -14,6 +14,14 @@ allowBuilds:
 overrides:
   undici: ">=8.12.2 <9"
 
+  # GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr (high) in domutils below 4.1.0,
+  # and three moderates in css-what below 8.1.0. Both are reached only through
+  # svgo > css-select in the docs build, and svgo 4.1.0, the latest, still asks
+  # for css-select 6 and css-what 7. css-select 7 brings the patched domutils.
+  # Drop both once svgo moves.
+  "svgo>css-select": "^7.0.0"
+  "svgo>css-what": "^8.1.0"
+
   # Not a security pin: @astrojs/astro2tsx accepts `^1.7.1 || 2.0.0-beta.2 ||
   # 2.0.0-beta.3` and pnpm takes the highest, pairing a 2.0 prerelease runtime
   # with a stable @emnapi/core, which makes `astro check` die on

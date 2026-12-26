@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { assert, describe, expect, it } from "vitest";
 import { ExtendedError, defineError, deserializeError, serializeError } from "../index";
 import type { SerializeErrorOptions, SerializedErrorWithProperties } from "../index";
 
@@ -182,9 +182,8 @@ describe("redacting what reaches a log or a response", () => {
       classes: [HttpError, NotFoundError],
     });
 
-    const notFound = back as InstanceType<typeof NotFoundError>;
-    expect(back).toBeInstanceOf(NotFoundError);
-    expect(notFound.context).toEqual({ userId: 42, password: "[REDACTED]" });
-    expect(notFound.stack).toBe(error.stack);
+    assert.instanceOf(back, NotFoundError);
+    expect(back.context).toEqual({ userId: 42, password: "[REDACTED]" });
+    expect(back.stack).toBe(error.stack);
   });
 });

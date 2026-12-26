@@ -1,4 +1,4 @@
-import { describe, expect, expectTypeOf, it } from "vitest";
+import { assert, describe, expect, expectTypeOf, it } from "vitest";
 import { findCauseOf } from "../chain";
 import { defineError, type ErrorClass, type ExtendedErrorConstructor } from "../defineError";
 import { deserializeError, type DeserializeErrorOptions } from "../deserialize";
@@ -150,8 +150,8 @@ describe("defineError", () => {
       { classes },
     );
 
-    expect(rebuilt).toBeInstanceOf(InvalidDateError);
-    expect((rebuilt as InstanceType<typeof InvalidDateError>).context).toEqual({ value: "x" });
+    assert.instanceOf(rebuilt, InvalidDateError);
+    expect(rebuilt.context).toEqual({ value: "x" });
   });
 
   it("starts the stack at the throw site, under the defined name", () => {
@@ -465,6 +465,7 @@ describe("defineError on a class other than ExtendedError", () => {
     class FreshError extends Error {
       constructor(message?: string, options?: ErrorOptions) {
         super(message, options);
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment -- returning a foreign object is the case under test
         return new Error(message, options);
       }
     }
@@ -818,8 +819,8 @@ describe("defineError with meta", () => {
     const payload = JSON.parse(JSON.stringify(new MissingError("boom"))) as unknown;
     const rebuilt = deserializeError(payload, { classes: [MissingError] });
 
-    expect(rebuilt).toBeInstanceOf(MissingError);
-    expect((rebuilt as InstanceType<typeof MissingError>).meta.status).toBe(404);
+    assert.instanceOf(rebuilt, MissingError);
+    expect(rebuilt.meta.status).toBe(404);
   });
 
   it("sees a static meta declared by a class-syntax subclass", () => {
