@@ -32,4 +32,5 @@ jobs:
       id-token: write # npm trusted publishing (OIDC), with provenance
     uses: rxova/shared/.github/workflows/changesets-release.yml@main
     with:
+      node-version: "26"
       enabled: ${{ vars.RELEASE_ENABLED == 'true' }}

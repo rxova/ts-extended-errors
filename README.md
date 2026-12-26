@@ -70,7 +70,7 @@ tsdown, vitest, ESLint, commitlint and tsconfig presets come from
 
 ## Development
 
-You need Node.js 22.13 or newer (`.nvmrc` pins 24) and pnpm 11, the exact version pinned in the
+You need Node.js 26 or newer (`.nvmrc` pins the version) and pnpm 12, the exact version pinned in the
 `packageManager` field of `package.json`.
 
 ```sh
@@ -103,7 +103,7 @@ Turbo replays every package whose inputs did not change.
 
 CI runs the same checks as parallel jobs rather than calling the script, so a red check names what
 broke. On top of them it lints the pull request's commits, asks for a changeset when the pull
-request changes the library, audits dependencies, runs the unit suite on Node 22 and 24, and packs,
+request changes the library, audits dependencies, runs the unit suite on Node 22, 24 and 26, and packs,
 installs and loads the tarball twice: on the Node.js in `.nvmrc`, and on the `engines` floor of the
 package. `codeql.yml` analyses the source weekly and on every pull request.
 
